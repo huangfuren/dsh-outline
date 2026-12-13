@@ -1,11 +1,13 @@
 // dsh-outline 浏览器半区（单文件模块，无外部构建依赖）
 //
-// 职责：在 设置 → 内置插件 注册一张配置卡片（settings.plugins.tab 槽位，
-// id = 'outline-auto'），编辑 Outline 知识库连接的 baseUrl / apiToken / writablePaths。
+// 职责：在设置里注册一张配置页（settings.section 槽位，id = 'outline-auto'），
+// 编辑 Outline 知识库连接的 baseUrl / apiToken / writablePaths。
 // 卡片外观与官方卡片（终端 / Agent 循环 / 网页搜索）保持一致：可折叠头部 +
 // chevron + 字段组 + 底部操作栏，样式使用同一套 --dsw-alias-* 主题变量。
 // 数据经 configForms 共享表单写入宿主端 settings.yaml 的 outline-auto 命名空间，
 // 宿主插件（lib/index.js）从 Config schema 自动生成的表单读取，保存后实时生效。
+// dsh 0.2.2-rc.3 起 settings.plugins.tab 槽位与 dsh-client-ui-settings-plugins
+// 包一起被删除，改挂 settings.section（条目同时出现在设置与插件页）。
 window.__ModuleLoader__.load({
 	id: "dsh-outline",
 	factory: (require) => {
@@ -538,11 +540,13 @@ window.__ModuleLoader__.load({
 				ctx.effect(() => locale.register(NS, { zh, en }), "dsh-outline: settings card locale");
 				const form = ctx.configForms.get(NS_KEY);
 				const controller = createController(form);
-				// 设置面板的「内置插件」页签。order 而非 priority 才是排序键。
-				slots.inject("settings.plugins.tab", () => slots.register({
-					name: "settings.plugins.tab",
+				// 配置页挂插件页标签行（plugins.tab，同官方「插件市场」标签）；
+				// dsh 0.3.0-rc.1 起不再注册 settings.section，插件不再挤占设置侧栏。
+				// order 而非 priority 才是排序键；100+ 排在「插件市场」之后。
+				slots.inject("plugins.tab", () => slots.register({
+					name: "plugins.tab",
 					id: NS_KEY,
-					order: -1,
+					order: 101,
 					// locale 必须声明：渲染器只对声明了字典命名空间的条目注入 props.t，
 					// 缺了它卡片里 `t(...)` 会以 "t is not a function" 抛错，
 					// 整张卡片被错误边界摘掉 —— 表现为页签一片空白。

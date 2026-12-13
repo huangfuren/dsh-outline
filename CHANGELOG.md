@@ -4,6 +4,25 @@ All notable changes to this project are documented here. Release-specific notes 
 
 ## [Unreleased]
 
+## [v0.9.3] - 2026-12-13
+
+### Changed — 适配 dsh 0.3.0-rc.1：配置页迁插件页标签行 + 清理已删除包的 inject
+
+- **配置页从设置侧栏迁到插件页标签行**：槽位由 `settings.section` 改为
+  `plugins.tab`（0.3.0-rc.1 宿主 `dsh-client-ui-plugin-manager` 声明，官方
+  「插件市场」标签同款挂法）。真机复验发现 `settings.section` 会把每个插件
+  配置页都挤进设置弹窗侧栏，列表变乱；`plugins.tab` 的 `label` 即标签文字，
+  `order`（101）排在「插件市场」之后。组件与配置读写逻辑零改动。
+- `dsh.client.inject` 移除 `@deepseek-ai/dsh-client-ui-settings-plugins`：
+  该包已不存在，继续声明会使 client 半边在 0.3.0 下无法完成依赖解析。
+- 卡片的 `id`（outline-auto）/ `order` / `locale` / `inject` 声明与组件逻辑零改动
+  —— 只换了挂载点。
+- `dsh.compatibility.dshReleases` 补 `0.3.0-rc.1`。判定依据：宿主侧
+  `tools.register` / `configForms` / `settings.configure` / `ctx.on('tools/pre-execute')`
+  在 rc.1 内均存在且签名未变（0.2.3-alpha.2 的 tool-registry-roots 变更只涉及工具
+  执行器，不触及本仓用法）；client 侧 `slots` / `locale` / `ui-settings` 服务与
+  槽位声明 API（`id`/`order`/`label`/`locale`/`inject` 可声明项）均在。
+
 ## [v0.9.2] - 2026-11-06
 
 ### Changed
