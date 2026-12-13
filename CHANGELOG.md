@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Release-specific notes 
 
 ## [Unreleased]
 
+## [v0.9.4] - 2026-12-13
+
+### Added — 配置页挂载面开关（CARD_SURFACE）
+
+- client.js 新增 `CARD_SURFACE` 常量：`"plugins.tab"`（默认，插件页顶部标签行）
+  / `"settings.section"`（设置弹窗侧栏条目，旧行为）。想换挂载面改这一行常量即可，
+  两个挂载面各自保留原有的 order（标签行 101 排「插件市场」之后；侧栏 -1 原位）。
+- 其余零改动（233 测试全绿）。
+
 ## [v0.9.3] - 2026-12-13
 
 ### Changed — 适配 dsh 0.3.0-rc.1：配置页迁插件页标签行 + 清理已删除包的 inject
